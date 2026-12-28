@@ -15,7 +15,7 @@ import { useAgency } from './WorkspaceContext';
 export function OverviewPage() {
   const { agency, isLoading, error, refresh, data, selectAgency } = useAgency();
   const [mode, setMode] = useState<'create' | 'join' | null>(null);
-  const [preview, setPreview] = useState(true);
+  const [preview, setPreview] = useState(false);
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">

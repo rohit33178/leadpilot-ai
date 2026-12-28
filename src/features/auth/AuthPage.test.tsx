@@ -48,3 +48,28 @@ it('submits login credentials to Supabase', async () => {
     }),
   );
 });
+
+it('requests email confirmation after signup without a session', async () => {
+  const user = userEvent.setup();
+  render(
+    <MemoryRouter>
+      <AuthPage />
+    </MemoryRouter>,
+  );
+  await user.click(screen.getByRole('button', { name: 'Create an account' }));
+  await user.type(screen.getByLabelText('Full name'), 'Alex Agent');
+  await user.type(screen.getByLabelText('Email address'), 'alex@example.com');
+  await user.type(screen.getByLabelText('Password'), 'password123');
+  await user.click(screen.getByRole('button', { name: 'Create account' }));
+  await waitFor(() =>
+    expect(auth.signUp).toHaveBeenCalledWith({
+      email: 'alex@example.com',
+      password: 'password123',
+      options: {
+        data: { full_name: 'Alex Agent' },
+        emailRedirectTo: window.location.origin + '/auth',
+      },
+    }),
+  );
+  expect(await screen.findByRole('status')).toHaveTextContent('confirm your account');
+});

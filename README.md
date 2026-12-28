@@ -32,5 +32,6 @@ The browser test builds the app and starts a preview server on port 4179.
 - [Architecture](docs/ARCHITECTURE.md)
 - [Database and authorization](docs/DATABASE.md)
 - [Development roadmap](docs/DEVELOPMENT_ROADMAP.md)
+- [P0 acceptance and hosted setup](docs/P0_ACCEPTANCE.md)
 
 Lead management, property management, messaging, analytics and AI agents are planned. Their navigation entries show a coming soon page.

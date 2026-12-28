@@ -15,9 +15,14 @@ export function ResetPasswordPage() {
   const navigate = useNavigate();
   const form = useForm<z.infer<typeof schema>>({ resolver: zodResolver(schema) });
   const submit = form.handleSubmit(async ({ password }) => {
-    const result = await browserConfig.client!.auth.updateUser({ password });
-    if (result.error) setError(result.error.message);
-    else navigate('/overview', { replace: true });
+    setError('');
+    try {
+      const result = await browserConfig.client!.auth.updateUser({ password });
+      if (result.error) setError(result.error.message);
+      else navigate('/overview', { replace: true });
+    } catch {
+      setError('Unable to connect. Please try again.');
+    }
   });
   return (
     <main className="grid min-h-screen place-items-center bg-canvas p-6">
