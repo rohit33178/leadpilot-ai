@@ -1,0 +1,1 @@
+-- Intentionally empty. Create users and agencies through the application.

@@ -1,0 +1,84 @@
+@config "../../tailwind.config.js";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --background: #080b14;
+    --surface: #111827;
+    --elevated: #172033;
+    --accent: #00e5ff;
+    --text: #e8edf7;
+    --muted: #94a3b8;
+  }
+  html {
+    font-family: Inter, 'Segoe UI', system-ui, sans-serif;
+  }
+  body {
+    @apply m-0 bg-canvas text-ink antialiased;
+  }
+  button,
+  select {
+    @apply cursor-pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+  ::selection {
+    background: #00e5ff40;
+    color: #fff;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-line bg-surface shadow-panel;
+    background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.018), transparent 55%);
+  }
+  .popover {
+    @apply absolute z-30 mt-2 rounded-xl border border-line bg-elevated p-1.5 shadow-xl;
+  }
+  .popover-label {
+    @apply px-3 py-2 text-xs font-semibold uppercase tracking-wide text-muted;
+  }
+  .popover-item {
+    @apply flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm text-ink transition-colors hover:bg-surface;
+  }
+  .section-title {
+    @apply flex items-center gap-2 text-lg font-semibold;
+  }
+  .field-label {
+    @apply mb-1.5 block text-sm font-medium text-ink;
+  }
+  .field-error {
+    @apply text-xs text-red-300;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[.16em] text-muted;
+  }
+  .icon-tile {
+    @apply grid shrink-0 place-items-center rounded-xl border;
+  }
+  .skeleton {
+    @apply rounded-lg bg-elevated;
+    animation: breathe 1.8s ease-in-out infinite;
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
